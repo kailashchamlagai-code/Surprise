@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Surprise 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd1dc, #e6ccff);
+  overflow: hidden;
+  text-align: center;
+}
+.container {
+  padding: 30px;
+  position: relative;
+  z-index: 2;
+}
+h1 {
+  color: #ff4d88;
+}
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d88;
+  color: white;
+  font-size: 16px;
+  margin-top: 15px;
+}
+.card {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+  display: inline-block;
+}
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body><div class="container">
+  <h1>💖 Birthday Surprise App</h1>  <h2 id="countdown">Loading...</h2><button onclick="openSurprise()">Open Surprise 💌</button>
+
+  <div id="msg" class="card" style="display:none;">
+    You are very special 💖<br>
+    I hope your birthday is full of happiness ✨<br>
+    I’m always grateful for you ❤️
+  </div>
+</div><script>
+const targetDate = new Date("2026-05-20T00:00:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    document.getElementById("countdown").innerHTML = "🎉 Happy Birthday 🎉";
+    return;
+  }
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("countdown").innerHTML =
+    d + "d " + h + "h " + m + "m " + s + "s";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function openSurprise() {
+  document.getElementById("msg").style.display = "inline-block";
+}
+
+// floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (10 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 400);
+</script></body>
+</html>
